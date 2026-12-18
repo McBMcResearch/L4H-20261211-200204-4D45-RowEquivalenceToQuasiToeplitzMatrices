@@ -54,117 +54,54 @@ theorem key_012 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 0 0 = (-2 : ℂ) * (T 0 2) + (1 : ℂ) * (T 1 1 + 2 * T 1 3) := by
       rw [toep_canon T hT 0 0, toep_canon T hT 0 2, toep_canon T hT 1 1, toep_canon T hT 1 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 1 = (1 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 0 1, toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 2 = (1 : ℂ) * (T 0 2) := by
       rw [toep_canon T hT 0 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 3 = (1/2 : ℂ) * (T 0 1 + 2 * T 0 3) + (-1/2 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 0 3, toep_canon T hT 0 1, toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 4 = (1 : ℂ) * (T 0 2) + (1/2 : ℂ) * (T 0 1 + 2 * T 0 3) + (-1/2 : ℂ) * (T 1 2) + (1 : ℂ) * (T 1 5 - T 1 3 - T 1 4) := by
       rw [toep_canon T hT 0 4, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 1 2, toep_canon T hT 1 5, toep_canon T hT 1 3, toep_canon T hT 1 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 5 = (1 : ℂ) * (T 0 2) + (1 : ℂ) * (T 0 1 + 2 * T 0 3) + (1 : ℂ) * (T 0 5 - T 0 3 - T 0 4) + (-1 : ℂ) * (T 1 2) + (1 : ℂ) * (T 1 5 - T 1 3 - T 1 4) := by
       rw [toep_canon T hT 0 5, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 0 4, toep_canon T hT 1 2, toep_canon T hT 1 5, toep_canon T hT 1 3, toep_canon T hT 1 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
     try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_013 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -178,117 +115,54 @@ theorem key_013 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 0 0 = (-2 : ℂ) * (T 0 2) + (1 : ℂ) * (T 1 1 + 2 * T 1 3) := by
       rw [toep_canon T hT 0 0, toep_canon T hT 0 2, toep_canon T hT 1 1, toep_canon T hT 1 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 1 = (1 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 0 1, toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 2 = (1 : ℂ) * (T 0 2) := by
       rw [toep_canon T hT 0 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 3 = (1/2 : ℂ) * (T 0 1 + 2 * T 0 3) + (-1/2 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 0 3, toep_canon T hT 0 1, toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 4 = (1 : ℂ) * (T 0 2) + (1/2 : ℂ) * (T 0 1 + 2 * T 0 3) + (-1/2 : ℂ) * (T 1 2) + (1 : ℂ) * (T 1 5 - T 1 3 - T 1 4) := by
       rw [toep_canon T hT 0 4, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 1 2, toep_canon T hT 1 5, toep_canon T hT 1 3, toep_canon T hT 1 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 5 = (1 : ℂ) * (T 0 2) + (1 : ℂ) * (T 0 1 + 2 * T 0 3) + (1 : ℂ) * (T 0 5 - T 0 3 - T 0 4) + (-1 : ℂ) * (T 1 2) + (1 : ℂ) * (T 1 5 - T 1 3 - T 1 4) := by
       rw [toep_canon T hT 0 5, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 0 4, toep_canon T hT 1 2, toep_canon T hT 1 5, toep_canon T hT 1 3, toep_canon T hT 1 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
     try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_014 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -302,117 +176,54 @@ theorem key_014 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 0 0 = (-2 : ℂ) * (T 0 2) + (1 : ℂ) * (T 1 1 + 2 * T 1 3) := by
       rw [toep_canon T hT 0 0, toep_canon T hT 0 2, toep_canon T hT 1 1, toep_canon T hT 1 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 1 = (1 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 0 1, toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 2 = (1 : ℂ) * (T 0 2) := by
       rw [toep_canon T hT 0 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 3 = (1/2 : ℂ) * (T 0 1 + 2 * T 0 3) + (-1/2 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 0 3, toep_canon T hT 0 1, toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 4 = (1 : ℂ) * (T 0 2) + (1/2 : ℂ) * (T 0 1 + 2 * T 0 3) + (-1/2 : ℂ) * (T 1 2) + (1 : ℂ) * (T 1 5 - T 1 3 - T 1 4) := by
       rw [toep_canon T hT 0 4, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 1 2, toep_canon T hT 1 5, toep_canon T hT 1 3, toep_canon T hT 1 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 5 = (1 : ℂ) * (T 0 2) + (1 : ℂ) * (T 0 1 + 2 * T 0 3) + (1 : ℂ) * (T 0 5 - T 0 3 - T 0 4) + (-1 : ℂ) * (T 1 2) + (1 : ℂ) * (T 1 5 - T 1 3 - T 1 4) := by
       rw [toep_canon T hT 0 5, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 0 4, toep_canon T hT 1 2, toep_canon T hT 1 5, toep_canon T hT 1 3, toep_canon T hT 1 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
     try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_015 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -426,117 +237,54 @@ theorem key_015 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 0 0 = (-2 : ℂ) * (T 0 2) + (1 : ℂ) * (T 1 1 + 2 * T 1 3) := by
       rw [toep_canon T hT 0 0, toep_canon T hT 0 2, toep_canon T hT 1 1, toep_canon T hT 1 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 1 = (1 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 0 1, toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 2 = (1 : ℂ) * (T 0 2) := by
       rw [toep_canon T hT 0 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 3 = (1/2 : ℂ) * (T 0 1 + 2 * T 0 3) + (-1/2 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 0 3, toep_canon T hT 0 1, toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 4 = (1 : ℂ) * (T 0 2) + (1/2 : ℂ) * (T 0 1 + 2 * T 0 3) + (-1/2 : ℂ) * (T 1 2) + (1 : ℂ) * (T 1 5 - T 1 3 - T 1 4) := by
       rw [toep_canon T hT 0 4, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 1 2, toep_canon T hT 1 5, toep_canon T hT 1 3, toep_canon T hT 1 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 0 5 = (1 : ℂ) * (T 0 2) + (1 : ℂ) * (T 0 1 + 2 * T 0 3) + (1 : ℂ) * (T 0 5 - T 0 3 - T 0 4) + (-1 : ℂ) * (T 1 2) + (1 : ℂ) * (T 1 5 - T 1 3 - T 1 4) := by
       rw [toep_canon T hT 0 5, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 0 4, toep_canon T hT 1 2, toep_canon T hT 1 5, toep_canon T hT 1 3, toep_canon T hT 1 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
     try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_023 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -550,117 +298,53 @@ theorem key_023 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 2 0 = (-2 : ℂ) * (T 2 2) + (1 : ℂ) * (T 3 1 + 2 * T 3 3) := by
       rw [toep_canon T hT 2 0, toep_canon T hT 2 2, toep_canon T hT 3 1, toep_canon T hT 3 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
     try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 1 = (4/3 : ℂ) * (T 0 2) + (-2/3 : ℂ) * (T 0 1 + 2 * T 0 3) + (1 : ℂ) * (T 2 1 + 2 * T 2 3) + (4/3 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 2 1, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 2 3, toep_canon T hT 2 5, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 2 = (1 : ℂ) * (T 2 2) := by
       rw [toep_canon T hT 2 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 3 = (-2/3 : ℂ) * (T 0 2) + (1/3 : ℂ) * (T 0 1 + 2 * T 0 3) + (-2/3 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 2 3, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 2 5, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 4 = (1 : ℂ) * (T 0 2) := by
       rw [toep_canon T hT 2 4, toep_canon T hT 0 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 5 = (1/3 : ℂ) * (T 0 2) + (1/3 : ℂ) * (T 0 1 + 2 * T 0 3) + (1/3 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 2 5, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 2 3, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_024 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -674,117 +358,52 @@ theorem key_024 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 2 0 = (1 : ℂ) * (T 4 2) := by
       rw [toep_canon T hT 2 0, toep_canon T hT 4 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
     try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 1 = (4/3 : ℂ) * (T 0 2) + (-2/3 : ℂ) * (T 0 1 + 2 * T 0 3) + (1 : ℂ) * (T 2 1 + 2 * T 2 3) + (4/3 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 2 1, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 2 3, toep_canon T hT 2 5, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 2 = (1 : ℂ) * (T 2 2) := by
       rw [toep_canon T hT 2 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 3 = (-2/3 : ℂ) * (T 0 2) + (1/3 : ℂ) * (T 0 1 + 2 * T 0 3) + (-2/3 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 2 3, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 2 5, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 4 = (1 : ℂ) * (T 0 2) := by
       rw [toep_canon T hT 2 4, toep_canon T hT 0 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 5 = (1/3 : ℂ) * (T 0 2) + (1/3 : ℂ) * (T 0 1 + 2 * T 0 3) + (1/3 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 2 5, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 2 3, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_025 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -798,117 +417,57 @@ theorem key_025 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 2 0 = (-4/3 : ℂ) * (T 0 2) + (2/3 : ℂ) * (T 0 1 + 2 * T 0 3) + (1 : ℂ) * (T 2 2) + (-1 : ℂ) * (T 2 1 + 2 * T 2 3) + (-4/3 : ℂ) * (T 2 5 - T 2 3 - T 2 4) + (-1 : ℂ) * (T 5 5 - T 5 3 - T 5 4) := by
       rw [toep_canon T hT 2 0, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 2 2, toep_canon T hT 2 1, toep_canon T hT 2 3, toep_canon T hT 2 5, toep_canon T hT 2 4, toep_canon T hT 5 5, toep_canon T hT 5 3, toep_canon T hT 5 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
     try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
     try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 1 = (4/3 : ℂ) * (T 0 2) + (-2/3 : ℂ) * (T 0 1 + 2 * T 0 3) + (1 : ℂ) * (T 2 1 + 2 * T 2 3) + (4/3 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 2 1, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 2 3, toep_canon T hT 2 5, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 2 = (1 : ℂ) * (T 2 2) := by
       rw [toep_canon T hT 2 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 3 = (-2/3 : ℂ) * (T 0 2) + (1/3 : ℂ) * (T 0 1 + 2 * T 0 3) + (-2/3 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 2 3, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 2 5, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 4 = (1 : ℂ) * (T 0 2) := by
       rw [toep_canon T hT 2 4, toep_canon T hT 0 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 5 = (1/3 : ℂ) * (T 0 2) + (1/3 : ℂ) * (T 0 1 + 2 * T 0 3) + (1/3 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 2 5, toep_canon T hT 0 2, toep_canon T hT 0 1, toep_canon T hT 0 3, toep_canon T hT 2 3, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_034 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -922,117 +481,50 @@ theorem key_034 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 3 0 = (-2 : ℂ) * (T 3 2) + (1 : ℂ) * (T 4 1 + 2 * T 4 3) := by
       rw [toep_canon T hT 3 0, toep_canon T hT 3 2, toep_canon T hT 4 1, toep_canon T hT 4 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
     try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 1 = (1 : ℂ) * (T 4 2) := by
       rw [toep_canon T hT 3 1, toep_canon T hT 4 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
     try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 2 = (1 : ℂ) * (T 3 2) := by
       rw [toep_canon T hT 3 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 3 = (1/2 : ℂ) * (T 3 1 + 2 * T 3 3) + (-1/2 : ℂ) * (T 4 2) := by
       rw [toep_canon T hT 3 3, toep_canon T hT 3 1, toep_canon T hT 4 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
     try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 4 = (1 : ℂ) * (T 0 2) + (-1/2 : ℂ) * (T 3 1 + 2 * T 3 3) + (-1 : ℂ) * (T 3 5 - T 3 3 - T 3 4) + (1/2 : ℂ) * (T 4 2) := by
       rw [toep_canon T hT 3 4, toep_canon T hT 0 2, toep_canon T hT 3 1, toep_canon T hT 3 3, toep_canon T hT 3 5, toep_canon T hT 4 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
     try erw [hEb]
     try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 5 = (1 : ℂ) * (T 0 2) := by
       rw [toep_canon T hT 3 5, toep_canon T hT 0 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_035 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -1046,117 +538,53 @@ theorem key_035 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 3 0 = (1 : ℂ) * (T 5 2) := by
       rw [toep_canon T hT 3 0, toep_canon T hT 5 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
     try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 1 = (-2/3 : ℂ) * (T 3 2) + (1/3 : ℂ) * (T 3 1 + 2 * T 3 3) + (-2/3 : ℂ) * (T 5 5 - T 5 3 - T 5 4) := by
       rw [toep_canon T hT 3 1, toep_canon T hT 3 2, toep_canon T hT 3 3, toep_canon T hT 5 5, toep_canon T hT 5 3, toep_canon T hT 5 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
     try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 2 = (1 : ℂ) * (T 3 2) := by
       rw [toep_canon T hT 3 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 3 = (1/3 : ℂ) * (T 3 2) + (1/3 : ℂ) * (T 3 1 + 2 * T 3 3) + (1/3 : ℂ) * (T 5 5 - T 5 3 - T 5 4) := by
       rw [toep_canon T hT 3 3, toep_canon T hT 3 2, toep_canon T hT 3 1, toep_canon T hT 5 5, toep_canon T hT 5 3, toep_canon T hT 5 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
     try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 4 = (1 : ℂ) * (T 0 2) + (-1/3 : ℂ) * (T 3 2) + (-1/3 : ℂ) * (T 3 1 + 2 * T 3 3) + (-1 : ℂ) * (T 3 5 - T 3 3 - T 3 4) + (-1/3 : ℂ) * (T 5 5 - T 5 3 - T 5 4) := by
       rw [toep_canon T hT 3 4, toep_canon T hT 0 2, toep_canon T hT 3 2, toep_canon T hT 3 1, toep_canon T hT 3 3, toep_canon T hT 3 5, toep_canon T hT 5 5, toep_canon T hT 5 3, toep_canon T hT 5 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
     try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
     try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 5 = (1 : ℂ) * (T 0 2) := by
       rw [toep_canon T hT 3 5, toep_canon T hT 0 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_045 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -1170,117 +598,54 @@ theorem key_045 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 4 0 = (-2 : ℂ) * (T 4 2) + (1 : ℂ) * (T 5 1 + 2 * T 5 3) := by
       rw [toep_canon T hT 4 0, toep_canon T hT 4 2, toep_canon T hT 5 1, toep_canon T hT 5 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
     try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 1 = (1 : ℂ) * (T 5 2) := by
       rw [toep_canon T hT 4 1, toep_canon T hT 5 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
     try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 2 = (1 : ℂ) * (T 4 2) := by
       rw [toep_canon T hT 4 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 3 = (1/2 : ℂ) * (T 4 1 + 2 * T 4 3) + (-1/2 : ℂ) * (T 5 2) := by
       rw [toep_canon T hT 4 3, toep_canon T hT 4 1, toep_canon T hT 5 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
     try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 4 = (1 : ℂ) * (T 4 2) + (1/2 : ℂ) * (T 4 1 + 2 * T 4 3) + (-1/2 : ℂ) * (T 5 2) + (1 : ℂ) * (T 5 5 - T 5 3 - T 5 4) := by
       rw [toep_canon T hT 4 4, toep_canon T hT 4 2, toep_canon T hT 4 1, toep_canon T hT 4 3, toep_canon T hT 5 2, toep_canon T hT 5 5, toep_canon T hT 5 3, toep_canon T hT 5 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
     try erw [hZc]
-    try erw [hBc]
     try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 5 = (1 : ℂ) * (T 4 2) + (1 : ℂ) * (T 4 1 + 2 * T 4 3) + (1 : ℂ) * (T 4 5 - T 4 3 - T 4 4) + (-1 : ℂ) * (T 5 2) + (1 : ℂ) * (T 5 5 - T 5 3 - T 5 4) := by
       rw [toep_canon T hT 4 5, toep_canon T hT 4 2, toep_canon T hT 4 1, toep_canon T hT 4 3, toep_canon T hT 4 4, toep_canon T hT 5 2, toep_canon T hT 5 5, toep_canon T hT 5 3, toep_canon T hT 5 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
     try erw [hBb]
     try erw [hEb]
     try erw [hZc]
-    try erw [hBc]
     try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_123 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -1294,117 +659,54 @@ theorem key_123 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 1 0 = (-2 : ℂ) * (T 1 2) + (1 : ℂ) * (T 2 1 + 2 * T 2 3) := by
       rw [toep_canon T hT 1 0, toep_canon T hT 1 2, toep_canon T hT 2 1, toep_canon T hT 2 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 1 = (1 : ℂ) * (T 2 2) := by
       rw [toep_canon T hT 1 1, toep_canon T hT 2 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 2 = (1 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 3 = (1/2 : ℂ) * (T 1 1 + 2 * T 1 3) + (-1/2 : ℂ) * (T 2 2) := by
       rw [toep_canon T hT 1 3, toep_canon T hT 1 1, toep_canon T hT 2 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 4 = (1 : ℂ) * (T 1 2) + (1/2 : ℂ) * (T 1 1 + 2 * T 1 3) + (-1/2 : ℂ) * (T 2 2) + (1 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 1 4, toep_canon T hT 1 2, toep_canon T hT 1 1, toep_canon T hT 1 3, toep_canon T hT 2 2, toep_canon T hT 2 5, toep_canon T hT 2 3, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 5 = (1 : ℂ) * (T 1 2) + (1 : ℂ) * (T 1 1 + 2 * T 1 3) + (1 : ℂ) * (T 1 5 - T 1 3 - T 1 4) + (-1 : ℂ) * (T 2 2) + (1 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 1 5, toep_canon T hT 1 2, toep_canon T hT 1 1, toep_canon T hT 1 3, toep_canon T hT 1 4, toep_canon T hT 2 2, toep_canon T hT 2 5, toep_canon T hT 2 3, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
     try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_124 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -1418,117 +720,54 @@ theorem key_124 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 1 0 = (-2 : ℂ) * (T 1 2) + (1 : ℂ) * (T 2 1 + 2 * T 2 3) := by
       rw [toep_canon T hT 1 0, toep_canon T hT 1 2, toep_canon T hT 2 1, toep_canon T hT 2 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 1 = (1 : ℂ) * (T 2 2) := by
       rw [toep_canon T hT 1 1, toep_canon T hT 2 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 2 = (1 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 3 = (1/2 : ℂ) * (T 1 1 + 2 * T 1 3) + (-1/2 : ℂ) * (T 2 2) := by
       rw [toep_canon T hT 1 3, toep_canon T hT 1 1, toep_canon T hT 2 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 4 = (1 : ℂ) * (T 1 2) + (1/2 : ℂ) * (T 1 1 + 2 * T 1 3) + (-1/2 : ℂ) * (T 2 2) + (1 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 1 4, toep_canon T hT 1 2, toep_canon T hT 1 1, toep_canon T hT 1 3, toep_canon T hT 2 2, toep_canon T hT 2 5, toep_canon T hT 2 3, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 5 = (1 : ℂ) * (T 1 2) + (1 : ℂ) * (T 1 1 + 2 * T 1 3) + (1 : ℂ) * (T 1 5 - T 1 3 - T 1 4) + (-1 : ℂ) * (T 2 2) + (1 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 1 5, toep_canon T hT 1 2, toep_canon T hT 1 1, toep_canon T hT 1 3, toep_canon T hT 1 4, toep_canon T hT 2 2, toep_canon T hT 2 5, toep_canon T hT 2 3, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
     try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_125 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -1542,117 +781,54 @@ theorem key_125 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 1 0 = (-2 : ℂ) * (T 1 2) + (1 : ℂ) * (T 2 1 + 2 * T 2 3) := by
       rw [toep_canon T hT 1 0, toep_canon T hT 1 2, toep_canon T hT 2 1, toep_canon T hT 2 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 1 = (1 : ℂ) * (T 2 2) := by
       rw [toep_canon T hT 1 1, toep_canon T hT 2 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 2 = (1 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 3 = (1/2 : ℂ) * (T 1 1 + 2 * T 1 3) + (-1/2 : ℂ) * (T 2 2) := by
       rw [toep_canon T hT 1 3, toep_canon T hT 1 1, toep_canon T hT 2 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 4 = (1 : ℂ) * (T 1 2) + (1/2 : ℂ) * (T 1 1 + 2 * T 1 3) + (-1/2 : ℂ) * (T 2 2) + (1 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 1 4, toep_canon T hT 1 2, toep_canon T hT 1 1, toep_canon T hT 1 3, toep_canon T hT 2 2, toep_canon T hT 2 5, toep_canon T hT 2 3, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 1 5 = (1 : ℂ) * (T 1 2) + (1 : ℂ) * (T 1 1 + 2 * T 1 3) + (1 : ℂ) * (T 1 5 - T 1 3 - T 1 4) + (-1 : ℂ) * (T 2 2) + (1 : ℂ) * (T 2 5 - T 2 3 - T 2 4) := by
       rw [toep_canon T hT 1 5, toep_canon T hT 1 2, toep_canon T hT 1 1, toep_canon T hT 1 3, toep_canon T hT 1 4, toep_canon T hT 2 2, toep_canon T hT 2 5, toep_canon T hT 2 3, toep_canon T hT 2 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
     try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_134 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -1666,117 +842,53 @@ theorem key_134 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 3 0 = (-2 : ℂ) * (T 3 2) + (1 : ℂ) * (T 4 1 + 2 * T 4 3) := by
       rw [toep_canon T hT 3 0, toep_canon T hT 3 2, toep_canon T hT 4 1, toep_canon T hT 4 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
     try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 1 = (4/3 : ℂ) * (T 1 2) + (-2/3 : ℂ) * (T 1 1 + 2 * T 1 3) + (1 : ℂ) * (T 3 1 + 2 * T 3 3) + (4/3 : ℂ) * (T 3 5 - T 3 3 - T 3 4) := by
       rw [toep_canon T hT 3 1, toep_canon T hT 1 2, toep_canon T hT 1 1, toep_canon T hT 1 3, toep_canon T hT 3 3, toep_canon T hT 3 5, toep_canon T hT 3 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 2 = (1 : ℂ) * (T 3 2) := by
       rw [toep_canon T hT 3 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 3 = (-2/3 : ℂ) * (T 1 2) + (1/3 : ℂ) * (T 1 1 + 2 * T 1 3) + (-2/3 : ℂ) * (T 3 5 - T 3 3 - T 3 4) := by
       rw [toep_canon T hT 3 3, toep_canon T hT 1 2, toep_canon T hT 1 1, toep_canon T hT 1 3, toep_canon T hT 3 5, toep_canon T hT 3 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 4 = (1 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 3 4, toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 5 = (1/3 : ℂ) * (T 1 2) + (1/3 : ℂ) * (T 1 1 + 2 * T 1 3) + (1/3 : ℂ) * (T 3 5 - T 3 3 - T 3 4) := by
       rw [toep_canon T hT 3 5, toep_canon T hT 1 2, toep_canon T hT 1 1, toep_canon T hT 1 3, toep_canon T hT 3 3, toep_canon T hT 3 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_135 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -1790,117 +902,52 @@ theorem key_135 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 3 0 = (1 : ℂ) * (T 5 2) := by
       rw [toep_canon T hT 3 0, toep_canon T hT 5 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
     try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 1 = (4/3 : ℂ) * (T 1 2) + (-2/3 : ℂ) * (T 1 1 + 2 * T 1 3) + (1 : ℂ) * (T 3 1 + 2 * T 3 3) + (4/3 : ℂ) * (T 3 5 - T 3 3 - T 3 4) := by
       rw [toep_canon T hT 3 1, toep_canon T hT 1 2, toep_canon T hT 1 1, toep_canon T hT 1 3, toep_canon T hT 3 3, toep_canon T hT 3 5, toep_canon T hT 3 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 2 = (1 : ℂ) * (T 3 2) := by
       rw [toep_canon T hT 3 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 3 = (-2/3 : ℂ) * (T 1 2) + (1/3 : ℂ) * (T 1 1 + 2 * T 1 3) + (-2/3 : ℂ) * (T 3 5 - T 3 3 - T 3 4) := by
       rw [toep_canon T hT 3 3, toep_canon T hT 1 2, toep_canon T hT 1 1, toep_canon T hT 1 3, toep_canon T hT 3 5, toep_canon T hT 3 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 4 = (1 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 3 4, toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 5 = (1/3 : ℂ) * (T 1 2) + (1/3 : ℂ) * (T 1 1 + 2 * T 1 3) + (1/3 : ℂ) * (T 3 5 - T 3 3 - T 3 4) := by
       rw [toep_canon T hT 3 5, toep_canon T hT 1 2, toep_canon T hT 1 1, toep_canon T hT 1 3, toep_canon T hT 3 3, toep_canon T hT 3 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_145 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -1914,117 +961,50 @@ theorem key_145 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 4 0 = (-2 : ℂ) * (T 4 2) + (1 : ℂ) * (T 5 1 + 2 * T 5 3) := by
       rw [toep_canon T hT 4 0, toep_canon T hT 4 2, toep_canon T hT 5 1, toep_canon T hT 5 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
     try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 1 = (1 : ℂ) * (T 5 2) := by
       rw [toep_canon T hT 4 1, toep_canon T hT 5 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
     try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 2 = (1 : ℂ) * (T 4 2) := by
       rw [toep_canon T hT 4 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 3 = (1/2 : ℂ) * (T 4 1 + 2 * T 4 3) + (-1/2 : ℂ) * (T 5 2) := by
       rw [toep_canon T hT 4 3, toep_canon T hT 4 1, toep_canon T hT 5 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
     try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 4 = (1 : ℂ) * (T 1 2) + (-1/2 : ℂ) * (T 4 1 + 2 * T 4 3) + (-1 : ℂ) * (T 4 5 - T 4 3 - T 4 4) + (1/2 : ℂ) * (T 5 2) := by
       rw [toep_canon T hT 4 4, toep_canon T hT 1 2, toep_canon T hT 4 1, toep_canon T hT 4 3, toep_canon T hT 4 5, toep_canon T hT 5 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
     try erw [hEb]
     try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 5 = (1 : ℂ) * (T 1 2) := by
       rw [toep_canon T hT 4 5, toep_canon T hT 1 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_234 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -2038,117 +1018,54 @@ theorem key_234 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 2 0 = (-2 : ℂ) * (T 2 2) + (1 : ℂ) * (T 3 1 + 2 * T 3 3) := by
       rw [toep_canon T hT 2 0, toep_canon T hT 2 2, toep_canon T hT 3 1, toep_canon T hT 3 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 1 = (1 : ℂ) * (T 3 2) := by
       rw [toep_canon T hT 2 1, toep_canon T hT 3 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 2 = (1 : ℂ) * (T 2 2) := by
       rw [toep_canon T hT 2 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 3 = (1/2 : ℂ) * (T 2 1 + 2 * T 2 3) + (-1/2 : ℂ) * (T 3 2) := by
       rw [toep_canon T hT 2 3, toep_canon T hT 2 1, toep_canon T hT 3 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 4 = (1 : ℂ) * (T 2 2) + (1/2 : ℂ) * (T 2 1 + 2 * T 2 3) + (-1/2 : ℂ) * (T 3 2) + (1 : ℂ) * (T 3 5 - T 3 3 - T 3 4) := by
       rw [toep_canon T hT 2 4, toep_canon T hT 2 2, toep_canon T hT 2 1, toep_canon T hT 2 3, toep_canon T hT 3 2, toep_canon T hT 3 5, toep_canon T hT 3 3, toep_canon T hT 3 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 5 = (1 : ℂ) * (T 2 2) + (1 : ℂ) * (T 2 1 + 2 * T 2 3) + (1 : ℂ) * (T 2 5 - T 2 3 - T 2 4) + (-1 : ℂ) * (T 3 2) + (1 : ℂ) * (T 3 5 - T 3 3 - T 3 4) := by
       rw [toep_canon T hT 2 5, toep_canon T hT 2 2, toep_canon T hT 2 1, toep_canon T hT 2 3, toep_canon T hT 2 4, toep_canon T hT 3 2, toep_canon T hT 3 5, toep_canon T hT 3 3, toep_canon T hT 3 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
     try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_235 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -2162,117 +1079,54 @@ theorem key_235 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 2 0 = (-2 : ℂ) * (T 2 2) + (1 : ℂ) * (T 3 1 + 2 * T 3 3) := by
       rw [toep_canon T hT 2 0, toep_canon T hT 2 2, toep_canon T hT 3 1, toep_canon T hT 3 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 1 = (1 : ℂ) * (T 3 2) := by
       rw [toep_canon T hT 2 1, toep_canon T hT 3 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 2 = (1 : ℂ) * (T 2 2) := by
       rw [toep_canon T hT 2 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 3 = (1/2 : ℂ) * (T 2 1 + 2 * T 2 3) + (-1/2 : ℂ) * (T 3 2) := by
       rw [toep_canon T hT 2 3, toep_canon T hT 2 1, toep_canon T hT 3 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 4 = (1 : ℂ) * (T 2 2) + (1/2 : ℂ) * (T 2 1 + 2 * T 2 3) + (-1/2 : ℂ) * (T 3 2) + (1 : ℂ) * (T 3 5 - T 3 3 - T 3 4) := by
       rw [toep_canon T hT 2 4, toep_canon T hT 2 2, toep_canon T hT 2 1, toep_canon T hT 2 3, toep_canon T hT 3 2, toep_canon T hT 3 5, toep_canon T hT 3 3, toep_canon T hT 3 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 2 5 = (1 : ℂ) * (T 2 2) + (1 : ℂ) * (T 2 1 + 2 * T 2 3) + (1 : ℂ) * (T 2 5 - T 2 3 - T 2 4) + (-1 : ℂ) * (T 3 2) + (1 : ℂ) * (T 3 5 - T 3 3 - T 3 4) := by
       rw [toep_canon T hT 2 5, toep_canon T hT 2 2, toep_canon T hT 2 1, toep_canon T hT 2 3, toep_canon T hT 2 4, toep_canon T hT 3 2, toep_canon T hT 3 5, toep_canon T hT 3 3, toep_canon T hT 3 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
     try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_245 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -2286,117 +1140,53 @@ theorem key_245 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 4 0 = (-2 : ℂ) * (T 4 2) + (1 : ℂ) * (T 5 1 + 2 * T 5 3) := by
       rw [toep_canon T hT 4 0, toep_canon T hT 4 2, toep_canon T hT 5 1, toep_canon T hT 5 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
     try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 1 = (4/3 : ℂ) * (T 2 2) + (-2/3 : ℂ) * (T 2 1 + 2 * T 2 3) + (1 : ℂ) * (T 4 1 + 2 * T 4 3) + (4/3 : ℂ) * (T 4 5 - T 4 3 - T 4 4) := by
       rw [toep_canon T hT 4 1, toep_canon T hT 2 2, toep_canon T hT 2 1, toep_canon T hT 2 3, toep_canon T hT 4 3, toep_canon T hT 4 5, toep_canon T hT 4 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 2 = (1 : ℂ) * (T 4 2) := by
       rw [toep_canon T hT 4 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 3 = (-2/3 : ℂ) * (T 2 2) + (1/3 : ℂ) * (T 2 1 + 2 * T 2 3) + (-2/3 : ℂ) * (T 4 5 - T 4 3 - T 4 4) := by
       rw [toep_canon T hT 4 3, toep_canon T hT 2 2, toep_canon T hT 2 1, toep_canon T hT 2 3, toep_canon T hT 4 5, toep_canon T hT 4 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 4 = (1 : ℂ) * (T 2 2) := by
       rw [toep_canon T hT 4 4, toep_canon T hT 2 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 4 5 = (1/3 : ℂ) * (T 2 2) + (1/3 : ℂ) * (T 2 1 + 2 * T 2 3) + (1/3 : ℂ) * (T 4 5 - T 4 3 - T 4 4) := by
       rw [toep_canon T hT 4 5, toep_canon T hT 2 2, toep_canon T hT 2 1, toep_canon T hT 2 3, toep_canon T hT 4 3, toep_canon T hT 4 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key_345 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
@@ -2410,117 +1200,54 @@ theorem key_345 (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T)
   fin_cases j
   · have hid : T 3 0 = (-2 : ℂ) * (T 3 2) + (1 : ℂ) * (T 4 1 + 2 * T 4 3) := by
       rw [toep_canon T hT 3 0, toep_canon T hT 3 2, toep_canon T hT 4 1, toep_canon T hT 4 3]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
     try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 1 = (1 : ℂ) * (T 4 2) := by
       rw [toep_canon T hT 3 1, toep_canon T hT 4 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 2 = (1 : ℂ) * (T 3 2) := by
       rw [toep_canon T hT 3 2]
-      norm_num <;> ring
+      norm_num
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
-    try erw [hBa]
-    try erw [hEa]
-    try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 3 = (1/2 : ℂ) * (T 3 1 + 2 * T 3 3) + (-1/2 : ℂ) * (T 4 2) := by
       rw [toep_canon T hT 3 3, toep_canon T hT 3 1, toep_canon T hT 4 2]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
-    try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
-    try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 4 = (1 : ℂ) * (T 3 2) + (1/2 : ℂ) * (T 3 1 + 2 * T 3 3) + (-1/2 : ℂ) * (T 4 2) + (1 : ℂ) * (T 4 5 - T 4 3 - T 4 4) := by
       rw [toep_canon T hT 3 4, toep_canon T hT 3 2, toep_canon T hT 3 1, toep_canon T hT 3 3, toep_canon T hT 4 2, toep_canon T hT 4 5, toep_canon T hT 4 3, toep_canon T hT 4 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
-    try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
   · have hid : T 3 5 = (1 : ℂ) * (T 3 2) + (1 : ℂ) * (T 3 1 + 2 * T 3 3) + (1 : ℂ) * (T 3 5 - T 3 3 - T 3 4) + (-1 : ℂ) * (T 4 2) + (1 : ℂ) * (T 4 5 - T 4 3 - T 4 4) := by
       rw [toep_canon T hT 3 5, toep_canon T hT 3 2, toep_canon T hT 3 1, toep_canon T hT 3 3, toep_canon T hT 3 4, toep_canon T hT 4 2, toep_canon T hT 4 5, toep_canon T hT 4 3, toep_canon T hT 4 4]
-      norm_num <;> ring
+      norm_num; ring
     conv_lhs => rw [show ∀ (x y : Fin 6), T x y = T ⟨x.val, by omega⟩ ⟨y.val, by omega⟩ from fun x y => rfl]
     erw [hid]
     try erw [hZa]
     try erw [hBa]
     try erw [hEa]
     try erw [hZb]
-    try erw [hBb]
     try erw [hEb]
-    try erw [hZc]
-    try erw [hBc]
-    try erw [hEc]
-    try erw [hZa]
-    try erw [hZb]
-    try erw [hZc]
-    try simp only [show (⟨0, by omega⟩ : Fin 6) = 0 from rfl, show (⟨1, by omega⟩ : Fin 6) = 1 from rfl, show (⟨2, by omega⟩ : Fin 6) = 2 from rfl, show (⟨3, by omega⟩ : Fin 6) = 3 from rfl, show (⟨4, by omega⟩ : Fin 6) = 4 from rfl, show (⟨5, by omega⟩ : Fin 6) = 5 from rfl]
     ring
 
 theorem key (T : Matrix (Fin 6) (Fin 6) ℂ) (hT : IsToep T) (a b c : Fin 6)
@@ -3237,7 +1964,7 @@ theorem inV_u0 : InV u0 := by
   refine ⟨rfl, ?_, ?_⟩ <;> simp [u0]
 
 theorem inV_u1 : InV u1 := by
-  refine ⟨rfl, ?_, ?_⟩ <;> simp [u1] <;> norm_num
+  refine ⟨rfl, ?_, ?_⟩ <;> simp [u1]
 
 theorem inV_u2 : InV u2 := by
   refine ⟨rfl, ?_, ?_⟩ <;> simp [u2]
@@ -3301,7 +2028,7 @@ theorem cex_indep (p q r : ℂ)
   simp [Matrix.row_apply, cexA, u0, u1, u2] at h0 h3 h4
   exact ⟨h0, h3, h4⟩
 
-theorem three_in_one (x y z v : Fin 6 → ℂ) (hx0 : x 0 = 1)
+theorem three_in_one (x y z v : Fin 6 → ℂ) (_hx0 : x 0 = 1)
     (hx : ∃ p : ℂ, ∀ j, x j = p * v j) (hy : ∃ p : ℂ, ∀ j, y j = p * v j)
     (hind : ∀ p q r : ℂ, (∀ j, p * x j + q * y j + r * z j = 0) → p = 0 ∧ q = 0 ∧ r = 0) :
     False := by
